@@ -902,12 +902,86 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     s1: { pos: new THREE.Vector3(16, 9.5, 9), target: new THREE.Vector3(1.6, 0, -2.5) },
     s2: { pos: new THREE.Vector3(6.5, 3.6, 25), target: new THREE.Vector3(1.2, 0.7, 10) },
     s3: { pos: new THREE.Vector3(2.2, 1.7, 12.5), target: new THREE.Vector3(-3.4, 0.7, 2.2) },
-    s4: { pos: new THREE.Vector3(-3.2, 2.4, 8.4), target: new THREE.Vector3(-9.6, 1.0, 0.2) },
+    s4: { pos: new THREE.Vector3(-5.4, 2.9, 10.8), target: new THREE.Vector3(-9.8, 1.0, 1.5) },
     s5: { pos: new THREE.Vector3(-2.2, 2.1, 5.2), target: new THREE.Vector3(-8.1, 1.1, 9.3) },
     s6: { pos: new THREE.Vector3(-6.6, 1.9, -2.4), target: new THREE.Vector3(-10.2, 0.9, 6.5) },
     final: { pos: new THREE.Vector3(17, 17, 25), target: new THREE.Vector3(-1.6, 0, 0.8) },
   };
   const frameX = { hero: -0.16, stage: 0.17, final: 0.0 };
+  // phone (portrait): higher, further back, so the work sits in the upper part above the text card
+  const shotsM = {
+    hero: shots.hero,
+    s0: { pos: new THREE.Vector3(5.2, 4.6, 2.6), target: new THREE.Vector3(1.4, -0.3, -5.8) },
+    s1: { pos: new THREE.Vector3(12.5, 9.5, 5.0), target: new THREE.Vector3(4.0, 0, -4.0) },
+    s2: { pos: new THREE.Vector3(3.0, 6.5, 22.0), target: new THREE.Vector3(0.0, 0.6, 9.0) },
+    s3: { pos: new THREE.Vector3(0.8, 4.8, 13.5), target: new THREE.Vector3(-3.2, 0.3, 3.0) },
+    s4: { pos: new THREE.Vector3(-4.6, 4.4, 11.0), target: new THREE.Vector3(-8.8, 0.8, 2.0) },
+    s5: { pos: new THREE.Vector3(-2.0, 3.4, 13.5), target: new THREE.Vector3(-8.0, 1.2, 9.1) },
+    s6: { pos: new THREE.Vector3(-5.2, 3.4, -3.0), target: new THREE.Vector3(-10.2, 0.8, 5.5) },
+    final: { pos: new THREE.Vector3(13, 25, 27), target: new THREE.Vector3(-1.5, 0, 1.0) },
+  };
+  let portrait = false;
+  const shotTable = () => (portrait ? shotsM : shots);
+
+  // where the work is happening right now, per stage (same timing as applyProgress)
+  const _f = new THREE.Vector3();
+  const ROUTE = [[-1.0, -10.15], [-1.0, -5.9], [6.4, -5.9], [6.4, 12.7]];
+  const FENCE = [[-11, -10], [-11, 12.8], [3.9, 12.8], [9.7, 12.8], [9.7, -10]];
+  const along = (pts, t) => {
+    let total = 0; const seg = [];
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); total += l; }
+    let d = clamp01(t) * total;
+    for (let i = 0; i < seg.length; i++) {
+      if (d <= seg[i] || i === seg.length - 1) { const k = seg[i] ? clamp01(d / seg[i]) : 0; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]; }
+      d -= seg[i];
+    }
+    return pts[pts.length - 1];
+  };
+  function focus(i, g) {
+    switch (i) {
+      case 0: {
+        if (g < 0.36) return _f.set(2.6, -0.2, -6.0);
+        if (g < 0.6) { const [x, z] = along(ROUTE, (g - 0.36) / 0.2); return _f.set(lerp(2.6, x, 0.75), -0.3, lerp(-6.0, z, 0.75)); }
+        const k = easeInOut(clamp01((g - 0.6) / 0.3)); const [x, z] = along(ROUTE, 1);
+        return _f.set(lerp(lerp(2.6, x, 0.75), -4.5, k), lerp(-0.3, 0.3, k), lerp(lerp(-6.0, z, 0.75), -7.4, k));
+      }
+      case 1: {
+        const z = -12 + 24.6 * clamp01((g - 0.11) / 0.72);
+        const k = easeInOut(clamp01((g - 0.05) / 0.2));
+        return _f.set(lerp(-4.5, 6.4, k), 0.1, lerp(-7.4, z, k));
+      }
+      case 2: {
+        if (g > 0.72) return _f.set(6.8, 0.8, 12.8);
+        const [x, z] = along(FENCE, (g - 0.04) / 0.72);
+        return _f.set(x, 0.8, z);
+      }
+      case 3: return _f.set(lerp(-3.2, -3.0, g), 0.2, lerp(2.4, 6.5, easeInOut(g)));
+      case 4: {
+        if (g < 0.55) return _f.set(-10.2, 0.8, -4.4 + 16.3 * easeInOut(clamp01(g / 0.55)));
+        const k = easeInOut(clamp01((g - 0.55) / 0.35));
+        return _f.set(lerp(-10.2, -3.0, k), lerp(0.8, 0.7, k), lerp(11.9, -3.2, k));
+      }
+      case 5: return _f.set(-8.05, 0.5 + 1.5 * easeOut(clamp01(g / 0.7)), 9.1);
+      case 6: return _f.set(-10.2, 0.9, -4 + 10 * easeInOut(g));
+      default: return null;
+    }
+  }
+  const _d = new THREE.Vector3();
+  function followWork(p) {
+    if (reducedMotion || !stages.length) return;
+    const S = shotTable();
+    const wT = portrait ? 1.0 : 0.55, wP = portrait ? 0.85 : 0.4;
+    for (let i = 0; i < stages.length; i++) {
+      const st = stages[i], len = st.end - st.start;
+      const w = clamp01((p - st.start) / (len * 0.22)) * (1 - clamp01((p - (st.end - len * 0.14)) / (len * 0.14)));
+      if (w <= 0) continue;
+      const f = focus(i, sp(i));
+      if (!f) continue;
+      _d.subVectors(f, S['s' + i].target).multiplyScalar(easeInOut(w));
+      camTarget.addScaledVector(_d, wT);
+      camPos.addScaledVector(_d, wP);
+    }
+  }
 
   let stages = [];
   let keys = [];
@@ -926,8 +1000,11 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     keys = k;
   }
   const camPos = new THREE.Vector3(), camTarget = new THREE.Vector3();
+  const curPos = new THREE.Vector3(), curTarget = new THREE.Vector3();
+  let camReady = false;
   let frame = 0;
   function cameraAt(p) {
+    const shots = shotTable();
     if (!keys.length) { camPos.copy(shots.hero.pos); camTarget.copy(shots.hero.target); frame = frameX.hero; return; }
     let i = 0; while (i < keys.length - 2 && p > keys[i + 1].p) i++;
     const a = keys[i], b = keys[i + 1];
@@ -937,11 +1014,12 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     camTarget.lerpVectors(A.target, Bs.target, t);
     if (a.s !== b.s) camPos.y += Math.sin(Math.PI * t) * A.pos.distanceTo(Bs.pos) * 0.12;
     frame = lerp(a.fx, b.fx, t);
+    followWork(p);
   }
 
   // ---------- progress → world ----------
   let progress = 0, dirty = true;
-  const sp = (i, a = 0.08, b = 0.86) => {
+  const sp = (i, a = 0.16, b = 0.9) => {
     if (!stages[i]) return 0;
     const st = stages[i], len = st.end - st.start;
     return clamp01((progress - (st.start + len * a)) / (len * (b - a)));
@@ -1011,7 +1089,8 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     renderer.setSize(W, H, false);
     if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(W, H); }
     camera.aspect = W / H;
-    camera.fov = W / H < 0.9 ? 56 : W / H < 1.3 ? 46 : 38;
+    portrait = W / H < 0.9;
+    camera.fov = portrait ? 56 : W / H < 1.3 ? 46 : 38;
     camera.updateProjectionMatrix();
     dirty = true;
   }
@@ -1027,9 +1106,11 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     if (!reducedMotion) T.value += dt;
     if (dirty) { applyProgress(); dirty = false; }
     pointer.sx += (pointer.x - pointer.sx) * 0.05; pointer.sy += (pointer.y - pointer.sy) * 0.05;
-    camera.position.copy(camPos);
+    const damp = reducedMotion || !camReady ? 1 : 1 - Math.exp(-dt * 5.5);
+    curPos.lerp(camPos, damp); curTarget.lerp(camTarget, damp); camReady = true;
+    camera.position.copy(curPos);
     camera.position.x += pointer.sx * 0.5; camera.position.y -= pointer.sy * 0.25;
-    camera.lookAt(camTarget);
+    camera.lookAt(curTarget);
     if (W / H < 0.9) camera.setViewOffset(W, H, 0, H * (progress < (stages[0]?.start ?? 0.1) * 0.5 ? 0.2 : 0.16), W, H);
     else camera.setViewOffset(W, H, W * frame, 0, W, H);
     if (composer) composer.render(dt); else renderer.render(scene, camera);

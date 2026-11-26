@@ -252,7 +252,7 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
   const R = mulberry(2026);
   const T = { value: 0 };
   const U = {};
-  ['wall', 'tiles', 'pavers', 'fence', 'lawn', 'hedge', 'trees', 'shrubs', 'grasses', 'tuft', 'still'].forEach((k) => (U[k] = { uProg: { value: 0 }, uTime: T, uTrim: { value: 0 } }));
+  ['wall', 'tiles', 'pavers', 'fence', 'lawn', 'hedge', 'trees', 'shrubs', 'grasses', 'tuft', 'still', 'shed'].forEach((k) => (U[k] = { uProg: { value: 0 }, uTime: T, uTrim: { value: 0 } }));
   U.tuft.uProg.value = 1; U.still.uProg.value = 1;
 
   // ---------- ground ----------
@@ -266,14 +266,24 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
   };
   const meadowTex = canvasNoise(1024, '#5a7639', ['#4c6630', '#668243', '#738a4a', '#435c2c', '#7d8f52', '#5f7a3c'], 26000, 3, 22, 45);
   const lawnTex = canvasNoise(512, '#43701f', ['#3a641a', '#4f7e29', '#588a31', '#36591a'], 14000, 0.6, 2.2, 10);
-  const field = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ map: meadowTex, roughness: 0.95 }));
-  field.rotation.x = -Math.PI / 2; field.position.y = -0.03; field.receiveShadow = true;
-  scene.add(field);
 
   const soilBase = new THREE.Color(0x9c8b7c), soilMulch = new THREE.Color(0x76614f);
-  const soilMat = pbr(soil, [7, 8], { color: soilBase.clone() });
-  const plot = new THREE.Mesh(new THREE.PlaneGeometry(20.7, 25.4), soilMat);
-  plot.rotation.x = -Math.PI / 2; plot.position.set(-0.65, 0.0, 0.1); plot.receiveShadow = true;
+  // UVs of the plot are in metres (ShapeGeometry), one soil tile ≈ 2.9 m
+  const soilMat = pbr(soil, [1 / 2.9, 1 / 2.9], { color: soilBase.clone() });
+  // sewer trench outline (world x,z): house → under terrace → along the driveway → street
+  const TRENCH = [[-1.45, -10.15], [-0.55, -10.15], [-0.55, -6.35], [6.85, -6.35], [6.85, 12.7], [5.95, 12.7], [5.95, -5.45], [-1.45, -5.45]];
+  const toShape = (pts) => new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const plotShape = toShape([[-11, -12.6], [9.7, -12.6], [9.7, 12.8], [-11, 12.8]]);
+  plotShape.holes.push(new THREE.Path(TRENCH.map(([x, z]) => new THREE.Vector2(x, -z))));
+  const plot = new THREE.Mesh(new THREE.ShapeGeometry(plotShape), soilMat);
+  plot.rotation.x = -Math.PI / 2; plot.receiveShadow = true;
+  // meadow around the plot, with the same trench opening (UVs in metres)
+  meadowTex.repeat.set(0.1, 0.1);
+  const fieldShape = toShape([[-700, -700], [700, -700], [700, 700], [-700, 700]]);
+  fieldShape.holes.push(new THREE.Path(TRENCH.map(([x, z]) => new THREE.Vector2(x, -z))));
+  const field = new THREE.Mesh(new THREE.ShapeGeometry(fieldShape), new THREE.MeshStandardMaterial({ map: meadowTex, roughness: 0.95 }));
+  field.rotation.x = -Math.PI / 2; field.position.y = -0.03; field.receiveShadow = true;
+  scene.add(field);
   scene.add(plot);
 
   const mounds = [];
@@ -422,34 +432,61 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     scene.add(instanced(geo, patchReveal(concreteMat(0xd8d4cc), o), ms, { delays: ds, cast: true, depth: depthFor(o) }));
   }
 
-  // riolering: sleuf + PVC-buizen + inspectieputten, gelegd voor de fundering ze afdekt
-  const sewer = new THREE.Group(); scene.add(sewer);
+  // riolering: echte sleuf in de grond — uitgraven, zandbed, PVC-buizen, putten, aanvullen
   const sewerSegs = [];
-  const sewerLids = [];
+  const chambers = [];
+  const heaps = [];
+  const DEPTH = 0.62;
+  const trenchShape = toShape(TRENCH);
+  // backfill surface: same soil, same UV space as the plot → seamless when the trench is closed
+  const fill = new THREE.Mesh(new THREE.ShapeGeometry(trenchShape), soilMat);
+  fill.rotation.x = -Math.PI / 2; fill.receiveShadow = true; scene.add(fill);
   {
-    const route = [[-1.0, -10.15], [-1.0, -5.9], [6.4, -5.9], [6.4, 12.95]];
+    const sandMat = new THREE.MeshStandardMaterial({ map: soil.d, normalMap: soil.n, color: 0xe8d2a6, roughness: 1 });
+    const bed = new THREE.Mesh(new THREE.ShapeGeometry(trenchShape), sandMat);
+    bed.rotation.x = -Math.PI / 2; bed.position.y = -DEPTH + 0.1; bed.receiveShadow = true; scene.add(bed);
+    // excavated walls with layered soil
+    const wallTex = soil.d.clone(); wallTex.needsUpdate = true;
+    const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, normalMap: soil.n, color: 0x8a7462, roughness: 1, side: THREE.DoubleSide });
+    for (let i = 0; i < TRENCH.length; i++) {
+      const [ax, az] = TRENCH[i], [bx, bz] = TRENCH[(i + 1) % TRENCH.length];
+      const len = Math.hypot(bx - ax, bz - az);
+      const g = new THREE.PlaneGeometry(len, DEPTH);
+      const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * len / 2.9, uv.getY(k) * DEPTH / 2.9);
+      const w = new THREE.Mesh(g, wallMat);
+      w.position.set((ax + bx) / 2, -DEPTH / 2, (az + bz) / 2); w.rotation.y = -Math.atan2(bz - az, bx - ax); w.receiveShadow = true;
+      scene.add(w);
+    }
+    // PVC (KOMO, oranjebruin) op het zandbed, met moffen
+    const route = [[-1.0, -10.15], [-1.0, -5.9], [6.4, -5.9], [6.4, 12.7]];
     const pvc = new THREE.MeshStandardMaterial({ color: 0xa4552a, roughness: 0.42 });
-    const trenchMat = new THREE.MeshStandardMaterial({ map: soil.d, normalMap: soil.n, color: 0x6b5545, roughness: 1 });
+    const pipeY = -DEPTH + 0.1 + 0.08;
     let total = 0;
     for (let i = 1; i < route.length; i++) total += Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]);
     let acc = 0;
     for (let i = 1; i < route.length; i++) {
       const [ax, az] = route[i - 1], [bx, bz] = route[i];
       const len = Math.hypot(bx - ax, bz - az);
-      const seg = new THREE.Group(); seg.position.set(ax, 0, az); seg.rotation.y = Math.atan2(bx - ax, bz - az);
-      const trench = new THREE.Mesh(worldUV(new THREE.BoxGeometry(0.6, 0.006, len + 0.6), 2.5), trenchMat); trench.position.set(0, 0.004, len / 2); trench.receiveShadow = true; seg.add(trench);
-      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, len, 24), pvc); pipe.rotation.x = Math.PI / 2; pipe.position.set(0, 0.09, len / 2); pipe.castShadow = pipe.receiveShadow = true; seg.add(pipe);
-      for (let d = 2.5; d < len - 0.5; d += 3) { const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.094, 0.094, 0.16, 24), pvc); sock.rotation.x = Math.PI / 2; sock.position.set(0, 0.09, d); seg.add(sock); }
-      seg.scale.z = 0.0001; seg.visible = false;
-      sewer.add(seg); sewerSegs.push({ seg, from: acc / total, to: (acc + len) / total });
+      const seg = new THREE.Group(); seg.position.set(ax, pipeY, az); seg.rotation.y = Math.atan2(bx - ax, bz - az);
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, len, 24), pvc); pipe.rotation.x = Math.PI / 2; pipe.position.z = len / 2; pipe.castShadow = pipe.receiveShadow = true; seg.add(pipe);
+      for (let d = 2.5; d < len - 0.5; d += 3) { const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.16, 24), pvc); sock.rotation.x = Math.PI / 2; sock.position.z = d; seg.add(sock); }
+      seg.scale.z = 0.0001; seg.visible = false; scene.add(seg);
+      sewerSegs.push({ seg, from: acc / total, to: (acc + len) / total });
       acc += len;
     }
-    const ringMat = concreteMat(0xc9c5bd);
+    // inspectieputten: betonnen ring in de sleuf + gietijzeren deksel op maaiveld
+    const ringMat = concreteMat(0xcfcbc3);
     const lidMat = new THREE.MeshStandardMaterial({ color: 0x2c2f31, roughness: 0.55, metalness: 0.6 });
-    [[-1.0, -5.9, false], [6.4, -5.9, true], [6.4, 4.0, true]].forEach(([x, z, keepLid]) => {
-      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.22, 28), ringMat); ring.position.set(x, 0.11, z); ring.castShadow = true; sewer.add(ring);
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.025, 0.62), lidMat); lid.position.set(x, 0.235, z); lid.receiveShadow = true; scene.add(lid);
-      sewerLids.push({ lid, ring, keepLid });
+    [[-1.0, -5.9, false], [6.4, -5.9, true], [6.4, 4.0, true]].forEach(([x, z, onDrive]) => {
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, DEPTH, 28), ringMat); ring.position.set(x, -DEPTH / 2, z); ring.castShadow = ring.receiveShadow = true; scene.add(ring);
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.03, 0.6), lidMat); lid.position.set(x, 0.015, z); lid.receiveShadow = true; scene.add(lid);
+      chambers.push({ ring, lid, onDrive });
+    });
+    // uitgegraven grond in hopen naast de sleuf
+    [[7.65, 3.4, 0.75, 0.5, 6.8], [2.8, -4.95, 3.2, 0.42, 0.6], [-2.35, -8.0, 0.6, 0.4, 1.8]].forEach(([x, z, sx, sy, sz]) => {
+      const h = new THREE.Mesh(moundGeo, moundMat);
+      h.position.set(x, -0.05, z); h.userData.base = new THREE.Vector3(sx, sy, sz); h.scale.set(0.0001, 0.0001, 0.0001);
+      h.castShadow = h.receiveShadow = true; scene.add(h); heaps.push(h);
     });
   }
 
@@ -722,59 +759,137 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     addModelInstances(clumpParts, grasses, 'grasses', { span: 0.35, wind: 0.14 });
   }
 
-  // ---------- 6. tuinhuis: vertical brown wood cladding, flat roof, real door ----------
+  // ---------- 6. tuinhuis: houten blokhut met zadeldak, shingles, deur en ramen ----------
   const shed = new THREE.Group();
   const shedParts = [];
   {
-    const woodTex = (() => {
-      const c = document.createElement('canvas'); c.width = 128; c.height = 512;
-      const g = c.getContext('2d'); g.fillStyle = '#8a5d36'; g.fillRect(0, 0, 128, 512);
-      for (let i = 0; i < 70; i++) { g.strokeStyle = R() > 0.5 ? 'rgba(62,36,16,.38)' : 'rgba(190,140,90,.22)'; g.lineWidth = 0.6 + R() * 1.6; const x = R() * 128; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= 512; y += 32) g.lineTo(x + Math.sin(y * 0.02 + i) * 2.5, y); g.stroke(); }
+    const grain = (base, dark, light) => {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+      const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 512, 128);
+      for (let i = 0; i < 60; i++) {
+        g.strokeStyle = R() > 0.45 ? dark : light; g.lineWidth = 0.5 + R() * 1.8; const y = R() * 128;
+        g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 512; x += 24) g.lineTo(x, y + Math.sin(x * 0.015 + i) * 3); g.stroke();
+      }
+      for (let i = 0; i < 5; i++) { g.fillStyle = dark; g.beginPath(); g.ellipse(R() * 512, R() * 128, 4 + R() * 6, 2 + R() * 3, 0, 0, Math.PI * 2); g.fill(); }
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t;
+    };
+    const logTex = grain('#9c6a3f', 'rgba(70,40,18,.4)', 'rgba(200,150,100,.25)');
+    const logMat = new THREE.MeshStandardMaterial({ map: logTex, roughness: 0.7 });
+    const trimMat = new THREE.MeshStandardMaterial({ map: logTex, color: 0x9a7a62, roughness: 0.65 });
+    const shingleTex = (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d'); g.fillStyle = '#23272a'; g.fillRect(0, 0, 256, 256);
+      const rows = 8, h = 256 / rows, w = 256 / 4;
+      for (let r = 0; r < rows; r++) for (let k = -1; k < 5; k++) {
+        const x = k * w + (r % 2) * (w / 2), y = r * h;
+        const l = 30 + R() * 14; g.fillStyle = `hsl(200, 6%, ${l}%)`;
+        g.beginPath(); g.moveTo(x + 2, y); g.lineTo(x + w - 2, y); g.lineTo(x + w - 2, y + h * 0.7); g.lineTo(x + w / 2, y + h - 2); g.lineTo(x + 2, y + h * 0.7); g.closePath(); g.fill();
+        g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x + 2, y + h - 4, w - 4, 3);
+      }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; return t;
     })();
-    const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.78, color: 0xffffff });
-    const W = 3.0, D = 3.0, Hh = 2.3, bw = 0.12, base = 0.12;
-    const slab = new THREE.Mesh(worldUV(new THREE.BoxGeometry(3.4, 0.12, 3.4), 2), concreteMat(0xd6d2ca)); slab.position.y = 0.06; slab.receiveShadow = true;
-    const body = new THREE.Group(); body.position.y = base;
-    const inner = new THREE.Mesh(new THREE.BoxGeometry(W - 0.06, Hh, D - 0.06), new THREE.MeshStandardMaterial({ color: 0x1c1e20, roughness: 1 }));
-    inner.position.y = Hh / 2; inner.castShadow = true; body.add(inner);
-    const boards = [];
-    const door = { x0: -0.5, x1: 0.5, top: 2.05 };
-    const win = { z0: -0.6, z1: 0.6, y0: 1.2, y1: 1.75 };
-    const addBoard = (x, z, ry, y0, y1) => boards.push(mat(x, (y0 + y1) / 2, z, 0, ry, 0, 1, y1 - y0, 1));
-    for (let x = -W / 2 + bw / 2; x < W / 2; x += bw) {
-      addBoard(x, -D / 2, 0, 0, Hh);
-      if (x > door.x0 && x < door.x1) addBoard(x, D / 2, 0, door.top, Hh);
-      else addBoard(x, D / 2, 0, 0, Hh);
+
+    const W = 3.0, D = 2.6, wallH = 2.1, rise = 0.8, logH = 0.12, logT = 0.05, over = 0.11, base = 0.12;
+    const door = { x0: -0.44, x1: 0.44, y0: 0, y1: 1.92 };
+    const win = { x0: 0.78, x1: 1.3, y0: 0.95, y1: 1.62 };
+    const sideWin = { x0: -0.4, x1: 0.4, y0: 1.0, y1: 1.6 };
+    const slab = new THREE.Mesh(worldUV(new THREE.BoxGeometry(W + 0.5, base, D + 0.9), 2), concreteMat(0xd6d2ca)); slab.position.set(0, base / 2, 0.15); slab.receiveShadow = true;
+
+    // log walls: front/back carry the gables, sides interlock half a log higher; corners overshoot
+    const logs = [], delays = [];
+    const rows = Math.ceil((wallH + rise) / logH);
+    const pieces = (y, half, openings, place) => {
+      let segs = [[-half, half]];
+      openings.forEach((o) => { if (y + logH > o.y0 + 0.001 && y < o.y1) segs = segs.flatMap(([a, b]) => { const r = []; if (o.x0 > a) r.push([a, Math.min(b, o.x0)]); if (o.x1 < b) r.push([Math.max(a, o.x1), b]); return r; }); });
+      segs.forEach(([a, b]) => { if (b - a > 0.06) place((a + b) / 2, b - a); });
+    };
+    for (let r = 0; r < rows; r++) {
+      const yF = r * logH, yS = r * logH + logH / 2, delay = (r / rows) * 0.8;
+      if (yF < wallH) {
+        pieces(yF, W / 2 + over, [door, win], (cx, len) => { logs.push(mat(cx, yF + logH / 2, D / 2, 0, 0, 0, len, 1, 1)); delays.push(delay); });
+        pieces(yF, W / 2 + over, [], (cx, len) => { logs.push(mat(cx, yF + logH / 2, -D / 2, 0, 0, 0, len, 1, 1)); delays.push(delay); });
+      } else {
+        const half = (W / 2 + 0.02) * (1 - (yF + logH * 0.5 - wallH) / rise);
+        if (half > 0.08) [D / 2, -D / 2].forEach((z) => { logs.push(mat(0, yF + logH / 2, z, 0, 0, 0, half * 2, 1, 1)); delays.push(delay); });
+      }
+      if (yS + logH <= wallH + 0.001) {
+        pieces(yS, D / 2 + over, [sideWin], (cz, len) => { logs.push(mat(W / 2, yS + logH / 2, cz, 0, Math.PI / 2, 0, len, 1, 1)); delays.push(delay); });
+        pieces(yS, D / 2 + over, [], (cz, len) => { logs.push(mat(-W / 2, yS + logH / 2, cz, 0, Math.PI / 2, 0, len, 1, 1)); delays.push(delay); });
+      }
     }
-    for (let z = -D / 2 + bw / 2; z < D / 2; z += bw) {
-      addBoard(W / 2, z, Math.PI / 2, 0, Hh);
-      if (z > win.z0 && z < win.z1) { addBoard(-W / 2, z, Math.PI / 2, 0, win.y0); addBoard(-W / 2, z, Math.PI / 2, win.y1, Hh); }
-      else addBoard(-W / 2, z, Math.PI / 2, 0, Hh);
-    }
-    const boardGeo = new RoundedBoxGeometry(bw - 0.008, 1, 0.025, 1, 0.004);
-    const bm = new THREE.InstancedMesh(boardGeo, woodMat, boards.length);
-    boards.forEach((m, i) => { bm.setMatrixAt(i, m); bm.setColorAt(i, new THREE.Color().setHSL(0.08, 0.3, 0.62 + R() * 0.12)); });
-    bm.castShadow = bm.receiveShadow = true; body.add(bm);
-    const wf = new THREE.Mesh(new THREE.BoxGeometry(0.06, win.y1 - win.y0 + 0.08, win.z1 - win.z0 + 0.08), alu); wf.position.set(-W / 2 - 0.005, (win.y0 + win.y1) / 2, 0);
-    const wg = new THREE.Mesh(new THREE.PlaneGeometry(win.z1 - win.z0 - 0.06, win.y1 - win.y0 - 0.06), glassMat); wg.rotation.y = -Math.PI / 2; wg.position.set(-W / 2 - 0.04, (win.y0 + win.y1) / 2, 0);
-    body.add(wf, wg);
+    const logGeo = new RoundedBoxGeometry(1, logH - 0.008, logT, 2, 0.022);
+    const lo = { mode: 'drop', uniforms: U.shed, span: 0.12, drop: 0.9 };
+    const logMesh = instanced(logGeo, patchReveal(logMat, lo), logs, { delays, cast: true, depth: depthFor(lo) });
+    logMesh.position.y = base;
+    const inner = new THREE.Mesh(new THREE.BoxGeometry(W - 0.06, wallH, D - 0.06), new THREE.MeshStandardMaterial({ color: 0x241a12, roughness: 1 }));
+    inner.position.y = base + wallH / 2;
+
+    // roof: two shingled planes, ridge cap, gable barge boards, 30 cm overhang
     const roof = new THREE.Group();
-    const rs = new THREE.Mesh(new THREE.BoxGeometry(W + 0.3, 0.12, D + 0.3), darkMat); rs.castShadow = true; roof.add(rs);
-    [(D + 0.3) / 2, -(D + 0.3) / 2].forEach((z) => { const f = new THREE.Mesh(new THREE.BoxGeometry(W + 0.34, 0.2, 0.03), alu); f.position.set(0, 0.02, z); roof.add(f); });
-    [(W + 0.3) / 2, -(W + 0.3) / 2].forEach((x) => { const f = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.2, D + 0.34), alu); f.position.set(x, 0.02, 0); roof.add(f); });
-    roof.position.y = base + Hh + 0.06;
-    const doorG = new THREE.Group(); doorG.position.set(0, base, D / 2);
-    const fr = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), alu); m.position.set(x, y, 0.01); doorG.add(m); };
-    fr(0.05, door.top, door.x0, door.top / 2); fr(0.05, door.top, door.x1, door.top / 2); fr(door.x1 - door.x0 + 0.05, 0.05, 0, door.top);
-    for (let x = door.x0 + 0.03; x < door.x1 - 0.06; x += 0.098) { const b2 = new THREE.Mesh(new RoundedBoxGeometry(0.094, door.top - 0.06, 0.03, 1, 0.004), woodMat); b2.position.set(x + 0.047, (door.top - 0.06) / 2 + 0.01, -0.005); b2.castShadow = true; doorG.add(b2); }
-    const steel = new THREE.MeshStandardMaterial({ color: 0xc9ccce, roughness: 0.25, metalness: 1 });
-    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.55, 12), steel); handle.position.set(door.x1 - 0.13, 1.05, 0.07); doorG.add(handle);
-    [0.82, 1.28].forEach((y) => { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.055, 8), steel); st.rotation.x = Math.PI / 2; st.position.set(door.x1 - 0.13, y, 0.04); doorG.add(st); });
-    [0.35, 1.7].forEach((y) => { const h = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.12, 0.03), steel); h.position.set(door.x0 + 0.04, y, 0.03); doorG.add(h); });
-    shed.add(slab, body, roof, doorG);
-    shedParts.push({ o: slab, kind: 'scale', at: 0 }, { o: body, kind: 'rise', at: 0.1 }, { o: roof, kind: 'drop', at: 0.48 }, { o: doorG, kind: 'rise', at: 0.66 });
-    shed.position.set(-8.1, 0, 9.1); shed.rotation.y = Math.PI / 2;
+    const eave = 0.28, ov = 0.3, a = Math.atan2(rise, W / 2), run = W / 2 + eave, slope = run / Math.cos(a);
+    const roofMat = new THREE.MeshStandardMaterial({ map: shingleTex, roughness: 0.85 });
+    roofMat.map.repeat.set(slope / 0.7, (D + ov * 2) / 0.7);
+    [-1, 1].forEach((sd) => {
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(slope, 0.05, D + ov * 2), [trimMat, trimMat, roofMat, trimMat, trimMat, trimMat]);
+      plate.position.set(sd * Math.cos(a) * slope / 2, rise + 0.05 - Math.sin(a) * slope / 2, 0);
+      plate.rotation.z = -sd * a; plate.castShadow = plate.receiveShadow = true; roof.add(plate);
+      [D / 2 + ov, -(D / 2 + ov)].forEach((z) => {
+        const barge = new THREE.Mesh(new THREE.BoxGeometry(slope, 0.16, 0.035), trimMat);
+        barge.position.set(sd * Math.cos(a) * slope / 2, rise - Math.sin(a) * slope / 2 - 0.02, z); barge.rotation.z = -sd * a; barge.castShadow = true; roof.add(barge);
+      });
+    });
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, D + ov * 2 + 0.04), new THREE.MeshStandardMaterial({ color: 0x1e2224, roughness: 0.8 }));
+    ridge.position.y = rise + 0.09; roof.add(ridge);
+    roof.position.y = base + wallH;
+
+    // door (half glazed, ledged boards) + windows with glazing bars
+    const openings = new THREE.Group(); openings.position.y = base;
+    const fz = D / 2 + logT / 2 + 0.005;
+    const frameBox = (o, z, ry = 0, sideX) => {
+      const g = new THREE.Group(); const t = 0.07;
+      const add = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.07), trimMat); m.position.set(x, y, 0); m.castShadow = true; g.add(m); };
+      const cx = (o.x0 + o.x1) / 2, w = o.x1 - o.x0;
+      add(t, o.y1 - o.y0, o.x0 + t / 2, (o.y0 + o.y1) / 2); add(t, o.y1 - o.y0, o.x1 - t / 2, (o.y0 + o.y1) / 2); add(w + 0.04, t, cx, o.y1 - t / 2 + 0.02);
+      if (o.y0 > 0) { add(w + 0.04, t, cx, o.y0 + t / 2); const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.04, 0.14), trimMat); sill.position.set(cx, o.y0 - 0.01, 0.05); g.add(sill); }
+      if (sideX !== undefined) { g.rotation.y = ry; g.position.set(sideX, 0, 0); } else g.position.z = z;
+      return g;
+    };
+    const glazed = (o, z, ry = 0, sideX) => {
+      const g = new THREE.Group();
+      const cx = (o.x0 + o.x1) / 2, cy = (o.y0 + o.y1) / 2, w = o.x1 - o.x0 - 0.12, h = o.y1 - o.y0 - 0.12;
+      const gl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glassMat); gl.position.set(cx, cy, -0.01); g.add(gl);
+      const bar = (bw, bh) => { const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.03), trimMat); m.position.set(cx, cy, 0); g.add(m); };
+      bar(0.035, h); bar(w, 0.035);
+      if (sideX !== undefined) { g.rotation.y = ry; g.position.set(sideX, 0, 0); } else g.position.z = z;
+      return g;
+    };
+    openings.add(frameBox(door, fz), frameBox(win, fz), glazed(win, fz));
+    openings.add(frameBox(sideWin, 0, Math.PI / 2, W / 2 + logT / 2 + 0.005), glazed(sideWin, 0, Math.PI / 2, W / 2 + logT / 2 + 0.005));
+    // door leaf
+    {
+      const leaf = new THREE.Group(); leaf.position.set(0, 0, D / 2 + 0.005);
+      const lw = door.x1 - door.x0 - 0.14, lh = door.y1 - 0.08;
+      for (let i = 0, n = 7; i < n; i++) {
+        const bwid = lw / n; const bx = -lw / 2 + bwid * (i + 0.5);
+        const lower = new THREE.Mesh(new RoundedBoxGeometry(bwid - 0.006, lh * 0.55, 0.035, 1, 0.004), trimMat); lower.position.set(bx, 0.02 + lh * 0.275, 0); lower.castShadow = true; leaf.add(lower);
+      }
+      const rail = (y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(lw, 0.09, 0.045), trimMat); m.position.set(0, y, 0.005); leaf.add(m); };
+      rail(0.02 + lh * 0.55); rail(lh - 0.02);
+      const stile = (x) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.08, lh * 0.45, 0.045), trimMat); m.position.set(x, 0.02 + lh * 0.775, 0.005); leaf.add(m); };
+      stile(-lw / 2 + 0.04); stile(lw / 2 - 0.04);
+      const gl = new THREE.Mesh(new THREE.PlaneGeometry(lw - 0.16, lh * 0.4), glassMat); gl.position.set(0, 0.02 + lh * 0.775, -0.005); leaf.add(gl);
+      const vb = new THREE.Mesh(new THREE.BoxGeometry(0.03, lh * 0.4, 0.03), trimMat); vb.position.set(0, 0.02 + lh * 0.775, 0.005); leaf.add(vb);
+      const black = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.4, metalness: 0.7 });
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.2, 0.012), black); plate.position.set(lw / 2 - 0.08, 1.0, 0.03); leaf.add(plate);
+      const lever = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.018, 0.018), black); lever.position.set(lw / 2 - 0.12, 1.03, 0.05); leaf.add(lever);
+      [0.3, 1.55].forEach((y) => { const hg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.035, 0.01), black); hg.position.set(-lw / 2 + 0.15, y, 0.03); leaf.add(hg); });
+      openings.add(leaf);
+    }
+    openings.position.y = base;
+
+    shed.add(slab, inner, logMesh, roof, openings);
+    shedParts.push({ o: slab, kind: 'scale', at: 0 }, { o: inner, kind: 'rise', at: 0.08 }, { o: roof, kind: 'drop', at: 0.62 }, { o: openings, kind: 'rise', at: 0.76 });
+    shed.position.set(-8.05, 0, 9.1); shed.rotation.y = Math.PI / 2;
     shedParts.forEach((p) => { p.base = p.o.position.clone(); });
   }
   scene.add(shed);
@@ -836,19 +951,21 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     const snap = (v) => (reducedMotion ? (v > 0.02 ? 1 : 0) : v);
     const g0 = snap(sp(0)), g1 = snap(sp(1)), g2 = snap(sp(2)), g3 = snap(sp(3)), g4 = snap(sp(4)), g5 = snap(sp(5)), g6 = snap(sp(6));
     mounds.forEach((m, i) => { const k = easeInOut(clamp01(g0 * 3.2 - i * 0.05)); m.position.y = -0.15 - k * (m.userData.base.y * 1.3 + 0.1); m.visible = k < 0.98; });
-    // riolering eerst (0.18-0.55), daarna fundering en keerwand (0.55-1)
-    const lay = clamp01((g0 - 0.18) / 0.37);
+    // grondwerk: uitgraven (0.12-0.35) · putten (0.3-0.42) · buizen (0.36-0.56) · aanvullen (0.6-0.7) · fundering + keerwand (0.7-1)
+    const dig = easeInOut(clamp01((g0 - 0.12) / 0.23)), back = easeInOut(clamp01((g0 - 0.6) / 0.1));
+    fill.position.y = -(DEPTH + 0.02) * dig * (1 - back);
+    heaps.forEach((h) => { const k = Math.max(0.0001, dig * (1 - back)); h.scale.set(h.userData.base.x * k, h.userData.base.y * k, h.userData.base.z * k); h.visible = k > 0.001; });
+    const lay = clamp01((g0 - 0.36) / 0.2);
     sewerSegs.forEach(({ seg, from, to }) => { const k = clamp01((lay - from) / (to - from)); seg.visible = k > 0; seg.scale.z = Math.max(0.0001, k); });
-    const cover = clamp01(g1 * 2.5);
-    sewer.position.y = -0.4 * easeInOut(cover);
-    sewerLids.forEach(({ lid, ring, keepLid }) => {
-      const shown = clamp01((lay - 0.3) * 3);
-      ring.scale.setScalar(Math.max(0.0001, shown));
-      lid.visible = shown > 0 && (keepLid || cover < 0.99);
-      lid.position.y = keepLid ? lerp(0.235, 0.085, easeInOut(cover)) : 0.235 - 0.4 * easeInOut(cover);
+    const placed = clamp01((g0 - 0.3) / 0.12);
+    const drivePaved = easeInOut(clamp01(g1 * 3));
+    chambers.forEach(({ ring, lid, onDrive }) => {
+      ring.visible = placed > 0; ring.position.y = -DEPTH / 2 + (1 - easeOut(placed)) * 1.2;
+      lid.visible = placed >= 1 && (onDrive || g0 < 0.72);
+      lid.position.y = onDrive ? lerp(0.015, 0.085, drivePaved) : 0.015;
     });
-    platform.scale.y = Math.max(0.0001, easeOut(clamp01((g0 - 0.55) / 0.3)));
-    U.wall.uProg.value = clamp01((g0 - 0.58) / 0.42);
+    platform.scale.y = Math.max(0.0001, easeOut(clamp01((g0 - 0.7) / 0.2)));
+    U.wall.uProg.value = clamp01((g0 - 0.72) / 0.28);
     U.tiles.uProg.value = g1; U.pavers.uProg.value = g1;
     U.tiles.steps.forEach((st, i) => (st.scale.y = Math.max(0.0001, easeOut(clamp01(g1 * 3 - 1.6 - i * 0.3)))));
     U.fence.uProg.value = g2;
@@ -862,6 +979,7 @@ export async function createGarden(canvas, { isMobile = false, reducedMotion = f
     soilMat.color.copy(soilBase).lerp(soilMulch, easeOut(g4));
     trunks.forEach((t) => { const k = easeOut(clamp01((g4 - t.userData.delay) / 0.2)); t.visible = k > 0.001; t.scale.y = Math.max(0.0001, k); });
     cores.forEach((c) => { const k = Math.max(0.0001, easeOut(clamp01((g4 - c.delay - 0.05) / 0.35))); c.mesh.scale.set(k, k * c.squash, k); });
+    U.shed.uProg.value = clamp01((g5 - 0.06) / 0.58);
     shedParts.forEach((p) => {
       const k = easeOut(clamp01((g5 - p.at) / 0.3));
       p.o.visible = k > 0.001;

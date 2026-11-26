@@ -192,6 +192,7 @@
     beton: { title: 'Betonnen afsluiting met hout', place: 'Afsluiting en dolomiet', desc: 'Een betonnen afsluiting afgewerkt met hout, en een strook dolomiet voor een nette afwerking. Ook kleinere werken maken vaak een groot verschil.', photos: [['betonnen-afsluiting-dolomiet', 'Betonnen afsluiting met hout en dolomiet']] },
   };
 
+  const PROJECT_PAGES = {"totaal": "totaalproject-van-ruw-terrein-tot-tuin", "roosdaal": "keramisch-terras-met-vijver-roosdaal", "hoeve": "kleiklinkers-vierkantshoeve", "nieuwbouw": "terras-buitentegels-nieuwbouw", "lennik": "oprit-eccogravel-lennik", "rockstones": "oprit-rockstones-dark-intense", "megadal": "oprit-megadallen", "beton": "betonnen-afsluiting-hout-dolomiet"};
   const bento = $('#bento');
   $$('.filter').forEach((btn) => btn.addEventListener('click', () => {
     $$('.filter').forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
@@ -231,6 +232,7 @@
     $('#viewer-title').textContent = vProject.title;
     $('.viewer__place', viewer).textContent = vProject.place;
     $('.viewer__desc', viewer).textContent = vProject.desc;
+    $('.viewer__page', viewer).href = `/tuinen-bram-preview/realisaties/${PROJECT_PAGES[key]}/`;
     const thumbs = $('.viewer__thumbs', viewer);
     thumbs.replaceChildren(...vProject.photos.map(([s, alt], k) => {
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Foto ${k + 1}: ${alt}`);

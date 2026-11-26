@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tuinaanleg &amp; tuinonderhoud in Roosdaal | Tuinen Bram VdP</title>
+  <meta name="description" content="Tuinen Bram VdP uit Roosdaal: tuinaanleg en onderhoud in het Pajottenland. Terrassen, opritten, afsluitingen, gazons, aanplantingen, keerwanden, tuinhuizen en snoeiwerken. Vraag je offerte aan bij Bram Van der Perre.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Bram Van der Perre">
+  <meta name="theme-color" content="#2f6b3a">
+  <meta name="geo.region" content="BE-VBR">
+  <meta name="geo.placename" content="Roosdaal">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:site_name" content="Tuinen Bram VdP">
+  <meta property="og:title" content="Tuinen Bram VdP – tuinaanleg en onderhoud in Roosdaal">
+  <meta property="og:description" content="Van ruw terrein tot afgewerkte tuin. Terras, oprit, afsluiting, gazon, aanplanting en onderhoud in Roosdaal en omgeving.">
+  <meta property="og:url" content="https://andre-dubois-pb.github.io/tuinen-bram-preview/">
+  <meta property="og:image" content="https://andre-dubois-pb.github.io/tuinen-bram-preview/img/og-tuinen-bram-vdp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo Tuinen Bram VdP naast een aangelegde tuin met gazon, haag en oprit">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/tuinen-bram-preview/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/tuinen-bram-preview/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/tuinen-bram-preview/img/apple-touch-icon.png">
+  <link rel="manifest" href="/tuinen-bram-preview/site.webmanifest">
+
+  <link rel="preload" href="/tuinen-bram-preview/fonts/zilla-slab/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/tuinen-bram-preview/fonts/barlow/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/tuinen-bram-preview/css/style.css">
+
+  <script type="importmap">
+  { "imports": { "three": "/tuinen-bram-preview/vendor/three/three.module.js", "three/addons/": "/tuinen-bram-preview/vendor/three-addons/" } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Naar de inhoud</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Tuinen Bram VdP – naar boven">
+        <img src="/tuinen-bram-preview/img/logo-b.png" alt="" width="64" height="81" class="brand__mark">
+        <span class="brand__name">Tuinen Bram <span>VdP</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Hoofdmenu">
+        <a href="#bouw">Diensten</a>
+        <a href="#realisaties">Realisaties</a>
+        <a href="#over">Over Bram</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#werkgebied">Werkgebied</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__phone" href="tel:+32496860810">
+          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>0496 86 08 10</span>
+        </a>
+        <a class="btn btn--primary btn--sm" href="#contact" data-scroll>Offerte aanvragen</a>
+        <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu openen">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav__stripe" aria-hidden="true"></div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#bouw">Diensten</a>
+      <a href="#realisaties">Realisaties</a>
+      <a href="#over">Over Bram</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#werkgebied">Werkgebied</a>
+      <a href="#faq">Veelgestelde vragen</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ 3D TRACK: hero + scroll-built garden ============ -->
+    <div class="scene-track" id="scene-track">
+      <div class="scene-stage" aria-hidden="true">
+        <canvas id="garden" class="scene-canvas"></canvas>
+        <div class="scene-fallback"></div>
+        <div class="scene-loader"><span></span></div>
+      </div>
+
+      <div class="scene-content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__card">
+            <div class="hero__body">
+              <h1 id="hero-title">
+                <span class="hero__big">Van ruw terrein tot afgewerkte tuin</span>
+                <span class="hero__sub">Tuinaanleg en onderhoud in Roosdaal en omgeving</span>
+              </h1>
+              <p class="hero__lead">Eén aanspreekpunt, van de eerste schop tot de laatste snoeibeurt.</p>
+              <div class="hero__ctas">
+                  <a class="btn btn--primary" href="#contact" data-scroll>Vraag een offerte aan <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  <a class="btn btn--ghost" href="tel:+32496860810"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Bel Bram</a>
+                </div>
+            </div>
+            <div class="hero__band">
+              <a href="#bouw" class="hero__scroll" data-scroll>Scroll en zie je tuin groeien <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="build" id="bouw" aria-labelledby="bouw-title">
+          <h2 id="bouw-title" class="sr-only">Onze diensten: zo bouwen we je tuin op</h2>
+
+          <ol class="rail" aria-label="Stappen van de tuinaanleg">
+            <li><a href="#stap-grondwerk"><i></i><span>Grondwerk</span></a></li>
+            <li><a href="#stap-terras"><i></i><span>Terras &amp; oprit</span></a></li>
+            <li><a href="#stap-afsluiting"><i></i><span>Afsluiting</span></a></li>
+            <li><a href="#stap-gazon"><i></i><span>Gazon</span></a></li>
+            <li><a href="#stap-aanplanting"><i></i><span>Beplanting</span></a></li>
+            <li><a href="#stap-tuinhuis"><i></i><span>Tuinhuis</span></a></li>
+            <li><a href="#stap-onderhoud"><i></i><span>Onderhoud</span></a></li>
+          </ol>
+
+          <article class="step" id="stap-grondwerk" data-step="0">
+            <div class="panel">
+              <div class="panel__band"><span>Grondwerk &amp; keerwanden</span><b>1/7</b></div>
+              <div class="panel__body">
+                <h3>Grondwerk, riolering en keerwanden</h3>
+                <p>Afgraven, nivelleren, riolering en keermuren: een stevige basis.</p>
+                <figure class="panel__photo">
+                  <img src="/tuinen-bram-preview/img/realisaties/roosdaal-terras-in-uitvoering-800.webp" alt="Keramische terrastegels in uitvoering op een betonnen ondergrond in Roosdaal" width="800" height="889" loading="lazy" decoding="async">
+                  <figcaption>In uitvoering: fundering en tegelwerk, Roosdaal</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="stap-terras" data-step="1">
+            <div class="panel">
+              <div class="panel__band"><span>Terras &amp; oprit</span><b>2/7</b></div>
+              <div class="panel__body">
+                <h3>Terrassen en opritten</h3>
+                <p>Keramiek, kleiklinkers of waterdoorlatend: strak gelegd, goed afgewaterd.</p>
+                <figure class="panel__photo">
+                  <img src="/tuinen-bram-preview/img/realisaties/roosdaal-keramisch-terras-vijver-800.webp" alt="Terras in keramische tegels met afvoergoot, witte keien en een vijver in zwart staal in Roosdaal" width="800" height="889" loading="lazy" decoding="async">
+                  <figcaption>Keramisch terras met vijver, Roosdaal</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="stap-afsluiting" data-step="2">
+            <div class="panel">
+              <div class="panel__band"><span>Afsluitingen</span><b>3/7</b></div>
+              <div class="panel__body">
+                <h3>Afsluitingen en poorten</h3>
+                <p>3D-panelen, beton met hout of een poort op maat.</p>
+                <figure class="panel__photo">
+                  <img src="/tuinen-bram-preview/img/realisaties/totaalproject-schuifpoort-oprit-800.webp" alt="Antraciet schuifpoort en 3D-panelen afsluiting bij een oprit in waterdoorlatende klinkers" width="800" height="700" loading="lazy" decoding="async">
+                  <figcaption>3D-panelen en schuifpoort bij een totaalproject</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="stap-gazon" data-step="3">
+            <div class="panel">
+              <div class="panel__band"><span>Gazon</span><b>4/7</b></div>
+              <div class="panel__body">
+                <h3>Gazons</h3>
+                <p>Grasmatten op een vlakke ondergrond. Meteen groen.</p>
+                <figure class="panel__photo">
+                  <img src="/tuinen-bram-preview/img/realisaties/totaalproject-terras-gazon-haag-800.webp" alt="Nieuw gazon met grasmatten tussen een haag en een terras bij een moderne woning" width="800" height="700" loading="lazy" decoding="async">
+                  <figcaption>Gazon met grasmatten, haag en terras</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="stap-aanplanting" data-step="4">
+            <div class="panel">
+              <div class="panel__band"><span>Aanplantingen</span><b>5/7</b></div>
+              <div class="panel__body">
+                <h3>Hagen, bomen en planten</h3>
+                <p>Hagen, bomen en planten die elk jaar mooier worden.</p>
+                <figure class="panel__photo">
+                  <img src="/tuinen-bram-preview/img/realisaties/totaalproject-voortuin-aanplanting-800.webp" alt="Voortuin met jonge boom en beplanting naast een oprit in grijze klinkers" width="800" height="700" loading="lazy" decoding="async">
+                  <figcaption>Voortuin met nieuwe beplanting</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="stap-tuinhuis" data-step="5">
+            <div class="panel">
+              <div class="panel__band"><span>Tuinhuis</span><b>6/7</b></div>
+              <div class="panel__body">
+                <h3>Tuinhuizen en bergingen</h3>
+                <p>Op een stevige fundering, mooi aansluitend op je tuin.</p>
+                <figure class="panel__photo">
+                  <img src="/tuinen-bram-preview/img/realisaties/totaalproject-tuinhuis-keerwand-800.webp" alt="Modern tuinhuis met plat dak aan een pad in klinkers en een nieuw gazon" width="800" height="700" loading="lazy" decoding="async">
+                  <figcaption>Tuinhuis met pad en keerwand</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="stap-onderhoud" data-step="6">
+            <div class="panel">
+              <div class="panel__band"><span>Onderhoud &amp; snoei</span><b>7/7</b></div>
+              <div class="panel__body">
+                <h3>Onderhoud en snoeiwerken</h3>
+                <p>Snoeien, maaien, bemesten. En sneeuw ruimen in de winter.</p>
+                <figure class="panel__photo">
+                  <img src="/tuinen-bram-preview/img/realisaties/totaalproject-pad-3d-panelen-800.webp" alt="Pad in klinkers langs een jonge haag en een afsluiting in 3D-panelen" width="800" height="700" loading="lazy" decoding="async">
+                  <figcaption>Jonge haag langs pad en afsluiting</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <div class="build__end">
+            <div class="end-card">
+              <h2>Jouw tuin, één aanspreekpunt</h2>
+                            <a class="btn btn--primary" href="#contact" data-scroll>Plan je tuin met Bram <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ REALISATIES ============ -->
+    <section class="work" id="realisaties" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-title" data-reveal>Recent werk uit de buurt</h2>
+          <p>Klik op een project voor alle foto's.</p>
+        </div>
+
+        <div class="filters" role="toolbar" aria-label="Filter realisaties">
+          <button class="filter is-active" type="button" data-filter="alles" aria-pressed="true">Alles</button>
+          <button class="filter" type="button" data-filter="totaal" aria-pressed="false">Totaalprojecten</button>
+          <button class="filter" type="button" data-filter="terras" aria-pressed="false">Terrassen</button>
+          <button class="filter" type="button" data-filter="oprit" aria-pressed="false">Opritten</button>
+          <button class="filter" type="button" data-filter="afsluiting" aria-pressed="false">Afsluitingen</button>
+        </div>
+
+        <ul class="bento" id="bento">
+          <li class="tile tile--xl" data-cats="totaal oprit afsluiting gazon" data-project="totaal">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: van ruw terrein naar totaalproject (8 foto's)">
+              <span class="tile__media">
+                <img src="/tuinen-bram-preview/img/realisaties/totaalproject-tuinhuis-gazon-pad-800.webp" srcset="/tuinen-bram-preview/img/realisaties/totaalproject-tuinhuis-gazon-pad-800.webp 800w, /tuinen-bram-preview/img/realisaties/totaalproject-tuinhuis-gazon-pad-1600.webp 1392w" sizes="(max-width: 760px) 100vw, 50vw" alt="Totaalaanleg met gazon, haag, pad in klinkers en modern tuinhuis" width="800" height="700" loading="lazy" decoding="async">
+              </span>
+              <span class="tile__cap"><b>Van ruw terrein naar totaalproject</b><span>Oprit, 3D-panelen, tuinhuis, haag en gazon</span></span>
+              <span class="tile__count">8 foto's</span>
+            </button>
+          </li>
+          <li class="tile tile--tall" data-cats="terras" data-project="roosdaal">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: keramisch terras met vijver in Roosdaal (6 foto's)">
+              <span class="tile__media">
+                <img src="/tuinen-bram-preview/img/realisaties/roosdaal-vijver-cortenstaal-800.webp" srcset="/tuinen-bram-preview/img/realisaties/roosdaal-vijver-cortenstaal-800.webp 800w, /tuinen-bram-preview/img/realisaties/roosdaal-vijver-cortenstaal-1600.webp 1096w" sizes="(max-width: 760px) 100vw, 25vw" alt="Terras met overkapping, waterpartij in zwart staal en witte keien bij een woning in Roosdaal" width="800" height="889" loading="lazy" decoding="async">
+              </span>
+              <span class="tile__cap"><b>Keramisch terras met vijver</b><span>Roosdaal</span></span>
+              <span class="tile__count">6 foto's</span>
+            </button>
+          </li>
+          <li class="tile" data-cats="oprit" data-project="hoeve">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: kleiklinkers bij een vierkantshoeve">
+              <span class="tile__media"><img src="/tuinen-bram-preview/img/realisaties/vierkantshoeve-kleiklinkers-800.webp" alt="Erf van een vierkantshoeve aangelegd in rustieke rode kleiklinkers" width="640" height="480" loading="lazy" decoding="async"></span>
+              <span class="tile__cap"><b>Kleiklinkers bij een vierkantshoeve</b><span>Oprit &amp; erf</span></span>
+            </button>
+          </li>
+          <li class="tile tile--tall" data-cats="oprit afsluiting" data-project="lennik">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: oprit met Eccogravel in Lennik">
+              <span class="tile__media"><img src="/tuinen-bram-preview/img/realisaties/lennik-oprit-eccogravel-800.webp" alt="Oprit in grind gestabiliseerd met Eccogravel en een Megadal aan de voordeur in Lennik" width="512" height="640" loading="lazy" decoding="async"></span>
+              <span class="tile__cap"><b>Oprit met Eccogravel</b><span>Lennik</span></span>
+            </button>
+          </li>
+          <li class="tile" data-cats="terras" data-project="nieuwbouw">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: nieuw terras met buitentegels">
+              <span class="tile__media"><img src="/tuinen-bram-preview/img/realisaties/nieuwbouw-terras-buitentegels-800.webp" alt="Nieuw aangelegd terras in grote grijze buitentegels naast een gazon bij een nieuwbouwwoning" width="512" height="640" loading="lazy" decoding="async"></span>
+              <span class="tile__cap"><b>Veilig terras met buitentegels</b><span>Nieuwbouw</span></span>
+            </button>
+          </li>
+          <li class="tile" data-cats="oprit" data-project="rockstones">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: oprit in Rockstones Dark Intense">
+              <span class="tile__media"><img src="/tuinen-bram-preview/img/realisaties/oprit-rockstones-dark-intense-800.webp" alt="Oprit in donkere betonstenen Stone &amp; Style Rockstones Dark Intense" width="512" height="640" loading="lazy" decoding="async"></span>
+              <span class="tile__cap"><b>Oprit in Rockstones Dark Intense</b><span>Uitbreiding oprit</span></span>
+            </button>
+          </li>
+          <li class="tile" data-cats="oprit" data-project="megadal">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: oprit in megadallen">
+              <span class="tile__media"><img src="/tuinen-bram-preview/img/realisaties/oprit-megadallen-800.webp" alt="Compacte oprit in grote grijze megadallen van 100 op 100 centimeter" width="512" height="640" loading="lazy" decoding="async"></span>
+              <span class="tile__cap"><b>Compacte oprit in megadallen</b><span>100 x 100 cm</span></span>
+            </button>
+          </li>
+          <li class="tile" data-cats="afsluiting" data-project="beton">
+            <button type="button" class="tile__btn" aria-label="Bekijk project: betonnen afsluiting met hout en dolomiet">
+              <span class="tile__media"><img src="/tuinen-bram-preview/img/realisaties/betonnen-afsluiting-dolomiet-800.webp" alt="Betonnen afsluiting afgewerkt met hout en een strook dolomiet naast een oprit" width="512" height="640" loading="lazy" decoding="async"></span>
+              <span class="tile__cap"><b>Beton en hout, met dolomiet</b><span>Afsluiting</span></span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="work__more">Meer projecten volgen? <a href="https://www.instagram.com/tuinen.bramvdp/" target="_blank" rel="noopener">Volg @tuinen.bramvdp op Instagram</a></p>
+      </div>
+    </section>
+
+    <!-- ============ OVER BRAM ============ -->
+    <section class="about" id="over" aria-labelledby="over-title">
+      <div class="wrap about__grid">
+        <figure class="about__photo">
+          <img src="/tuinen-bram-preview/img/realisaties/roosdaal-terras-witte-keien-800.webp" alt="Afgewerkt terras met witte keien en een waterpartij voor een woning in Roosdaal" width="800" height="889" loading="lazy" decoding="async">
+          <figcaption>Afgewerkt project in Roosdaal</figcaption>
+        </figure>
+        <div class="about__text">
+          <h2 id="over-title" data-reveal>Je spreekt met wie het werk doet</h2>
+          <p>Bram Van der Perre komt kijken, maakt je offerte en staat zelf mee op de werf. Geen tussenpersonen, wel korte lijnen.</p>
+          <ol class="flow" aria-label="Werkwijze">
+            <li><b>Kennismaking</b><span>We bekijken je tuin en je wensen.</span></li>
+            <li><b>Offerte op maat</b><span>Duidelijk, per onderdeel.</span></li>
+            <li><b>Aanleg</b><span>Strak uitgevoerd, net achtergelaten.</span></li>
+            <li><b>Onderhoud</b><span>Als je dat wil, ook nadien.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section-head section-head--light">
+          <h2 id="reviews-title" data-reveal>Wat klanten zeggen</h2>
+          <p class="placeholder-note">Voorbeeldteksten: vervang deze door echte reviews van je klanten voor de site online gaat.</p>
+        </div>
+      </div>
+      <div class="marquee" aria-label="Klantenreviews">
+        <ul class="marquee__track">
+          <li class="review"><span class="review__tag">Voorbeeld</span><span class="stars" aria-label="5 op 5 sterren"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></span><blockquote>"Bram heeft onze oprit en het terras volledig vernieuwd. Alles strak gelegd, de werf elke avond net achtergelaten en hij hield ons goed op de hoogte."</blockquote><cite>Voornaam N., Roosdaal</cite></li>
+          <li class="review"><span class="review__tag">Voorbeeld</span><span class="stars" aria-label="5 op 5 sterren"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></span><blockquote>"Van een kale bouwgrond naar een echte tuin met gazon, haag en tuinhuis. Eén aanspreekpunt voor alles, dat was voor ons goud waard."</blockquote><cite>Voornaam N., Ninove</cite></li>
+          <li class="review"><span class="review__tag">Voorbeeld</span><span class="stars" aria-label="5 op 5 sterren"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></span><blockquote>"Snel een offerte gekregen en het werk werd uitgevoerd zoals afgesproken. De afsluiting staat er kaarsrecht."</blockquote><cite>Voornaam N., Liedekerke</cite></li>
+          <li class="review"><span class="review__tag">Voorbeeld</span><span class="stars" aria-label="5 op 5 sterren"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></span><blockquote>"Onze haag wordt al twee jaar door Bram gesnoeid. Altijd stipt, altijd mooi recht."</blockquote><cite>Voornaam N., Lennik</cite></li>
+          <li class="review"><span class="review__tag">Voorbeeld</span><span class="stars" aria-label="5 op 5 sterren"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></span><blockquote>"Goede raad over materialen voor ons terras. Het resultaat is nog mooier dan we hadden gedacht."</blockquote><cite>Voornaam N., Gooik</cite></li>
+        </ul>
+      </div>
+      <div class="wrap reviews__foot">
+        <a class="btn btn--light" href="https://www.facebook.com/tuinenbram/reviews" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg> Lees of schrijf een review</a>
+      </div>
+    </section>
+
+    <!-- ============ WERKGEBIED ============ -->
+    <section class="area" id="werkgebied" aria-labelledby="area-title">
+      <div class="wrap area__grid">
+        <div class="area__text">
+          <h2 id="area-title" data-reveal>Thuis in Roosdaal en het Pajottenland</h2>
+          <p>Vanuit Roosdaal (Pamel, Borchtlombeek, Strijtem, Onze-Lieve-Vrouw-Lombeek) werken we in heel het Pajottenland en de Denderstreek.</p>
+          <ul class="towns" id="towns">
+            <li data-town="Roosdaal">Roosdaal</li>
+            <li data-town="Ninove">Ninove</li>
+            <li data-town="Liedekerke">Liedekerke</li>
+            <li data-town="Denderleeuw">Denderleeuw</li>
+            <li data-town="Lennik">Lennik</li>
+            <li data-town="Gooik">Gooik</li>
+            <li data-town="Ternat">Ternat</li>
+            <li data-town="Affligem">Affligem</li>
+            <li data-town="Dilbeek">Dilbeek</li>
+          </ul>
+          <p class="muted">Net iets verder? Vraag het gerust.</p>
+        </div>
+        <div class="area__map" id="area-map" role="img" aria-label="Schematische kaart van het werkgebied rond Roosdaal met de omliggende gemeenten"></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq__grid">
+        <h2 id="faq-title" data-reveal>Veelgestelde vragen</h2>
+        <div class="faq__list">
+          <details>
+            <summary>Welke werken voert Tuinen Bram VdP uit?</summary>
+            <div><p>Zowel tuinaanleg als tuinonderhoud: terrassen, opritten, afsluitingen, gazons, aanplantingen, snoeiwerken, keerwanden, betonwerken en tuinhuizen. Je kan voor één onderdeel of voor een volledige totaalaanleg bij ons terecht.</p></div>
+          </details>
+          <details>
+            <summary>In welke regio werken jullie?</summary>
+            <div><p>We zijn gevestigd in Roosdaal (Kleemstraat 107, 1760 Roosdaal) en werken in Roosdaal en omliggende gemeenten zoals Ninove, Liedekerke, Lennik, Gooik, Ternat, Denderleeuw en Affligem.</p></div>
+          </details>
+          <details>
+            <summary>Hoe vraag ik een offerte aan?</summary>
+            <div><p>Vul het formulier hieronder in, bel naar <a href="tel:+32496860810">0496 86 08 10</a> of mail naar <a href="mailto:tuinenbramvdp@gmail.com">tuinenbramvdp@gmail.com</a>. Bram neemt daarna contact met je op om je project te bespreken.</p></div>
+          </details>
+          <details>
+            <summary>Welke materialen gebruiken jullie voor opritten en terrassen?</summary>
+            <div><p>Onder meer waterdoorlatende (hybride) klinkers, rustieke kleiklinkers, megadallen van 100 x 100, Stone &amp; Style Rockstones, grind gestabiliseerd met Eccogravel, en keramische tegels of buitentegels voor terrassen, afgewerkt met boordstenen in blauwe steen en afvoergoten.</p></div>
+          </details>
+          <details>
+            <summary>Doen jullie ook tuinonderhoud?</summary>
+            <div><p>Ja. We snoeien hagen en struiken en maaien en bemesten je gazon. In de winter kan je ook bij ons terecht om sneeuw te ruimen en zout te strooien op je oprit of voetpad.</p></div>
+          </details>
+          <details>
+            <summary>Kan ik voor een volledige tuinaanleg bij één aannemer terecht?</summary>
+            <div><p>Ja. Van grondwerken en riolering tot oprit, afsluiting, tuinhuis, beplanting en gazon: we nemen de volledige aanleg op ons. Voor onderdelen zoals een overkapping of schuifpoort werken we samen met vaste partners, zodat alles op elkaar aansluit.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__grid">
+        <div class="contact__side">
+          <h2 id="contact-title" data-reveal>Vraag je offerte aan</h2>
+          <p>Vertel kort wat je in gedachten hebt. Bram neemt zo snel mogelijk contact met je op.</p>
+
+          <div class="bcard" id="bcard">
+            <button type="button" class="bcard__inner" aria-label="Draai het visitekaartje om">
+              <span class="bcard__face bcard__front">
+                <span class="bcard__name">Tuinen<br>Bram</span>
+                <img src="/tuinen-bram-preview/img/logo-b.png" alt="" width="64" height="81" class="bcard__logo">
+                <span class="bcard__stripe">Tuinaanleg en onderhoud</span>
+              </span>
+              <span class="bcard__face bcard__back">
+                <span class="bcard__info">
+                  <span class="bcard__title">Tuinen Bram</span>
+                  <span><svg class="ico"><use href="#i-user"/></svg><b>Bram Van der Perre</b></span>
+                  <span><svg class="ico"><use href="#i-phone"/></svg>0496 86 08 10</span>
+                  <span><svg class="ico"><use href="#i-pin"/></svg>Kleemstraat 107, 1760 Roosdaal</span>
+                  <span><svg class="ico"><use href="#i-mail"/></svg>tuinenbramvdp@gmail.com</span>
+                </span>
+                <span class="bcard__list">Oprit<br>Terras<br>Afsluiting<br>Snoeiwerken<br>Aanplanting<br>Keerwanden</span>
+              </span>
+            </button>
+            <p class="bcard__hint">Tik op het kaartje om het om te draaien</p>
+          </div>
+
+          <ul class="direct">
+            <li><a href="tel:+32496860810"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Bel</b>0496 86 08 10</span></a></li>
+            <li><a href="mailto:tuinenbramvdp@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span><b>Mail</b>tuinenbramvdp@gmail.com</span></a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kleemstraat+107+1760+Roosdaal" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Adres</b>Kleemstraat 107, 1760 Roosdaal</span></a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" method="dialog" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>Naam <i>*</i></span>
+              <input name="naam" autocomplete="name" required minlength="2" placeholder="Voornaam en naam">
+              <em class="field__err" data-err="naam"></em>
+            </label>
+            <label class="field">
+              <span>Gemeente</span>
+              <input name="gemeente" autocomplete="address-level2" placeholder="bv. Roosdaal">
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span>E-mail <i>*</i></span>
+              <input name="email" type="email" autocomplete="email" required placeholder="naam@voorbeeld.be">
+              <em class="field__err" data-err="email"></em>
+            </label>
+            <label class="field">
+              <span>Telefoon</span>
+              <input name="telefoon" type="tel" autocomplete="tel" placeholder="04xx xx xx xx">
+              <em class="field__err" data-err="telefoon"></em>
+            </label>
+          </div>
+          <fieldset class="field">
+            <legend>Waarvoor wil je een offerte?</legend>
+            <div class="chips" data-chips="form">
+              <button type="button" class="chip" aria-pressed="false" data-value="Terras">Terras</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Oprit">Oprit</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Afsluiting">Afsluiting</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Gazon">Gazon</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Aanplanting">Beplanting</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Snoeiwerken">Snoeiwerken</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Keerwanden">Keerwanden</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Betonwerken">Betonwerken</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Tuinhuis">Tuinhuis</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Tuinonderhoud">Onderhoud</button>
+              <button type="button" class="chip" aria-pressed="false" data-value="Totaalproject">Totaalproject</button>
+            </div>
+          </fieldset>
+          <label class="field">
+            <span>Wanneer wil je starten?</span>
+            <select name="timing">
+              <option value="">Kies een periode</option>
+              <option>Zo snel mogelijk</option>
+              <option>Binnen 3 maanden</option>
+              <option>Later dit jaar</option>
+              <option>Volgend jaar</option>
+              <option>Nog geen idee</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Je project <i>*</i></span>
+            <textarea name="bericht" rows="5" required minlength="10" placeholder="Bv. oprit van ongeveer 60 m² vernieuwen, oude klinkers eruit, liefst waterdoorlatend."></textarea>
+            <em class="field__err" data-err="bericht"></em>
+          </label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="form__privacy">We gebruiken je gegevens enkel om je aanvraag te beantwoorden. Lees de <a href="/tuinen-bram-preview/privacy.html">privacyverklaring</a>.</p>
+          <div class="form__actions">
+            <button class="btn btn--primary btn--lg" type="submit">
+              <span class="btn__label">Verstuur aanvraag</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="form__done" hidden>
+            <img src="/tuinen-bram-preview/img/logo-b.png" alt="" width="64" height="81">
+            <h3>Bedankt, je aanvraag is verstuurd</h3>
+            <p>Bram neemt zo snel mogelijk contact met je op. Dringend? Bel <a href="tel:+32496860810">0496 86 08 10</a>.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grass" aria-hidden="true"></div>
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <img src="/tuinen-bram-preview/img/logo-tuinen-bram-vdp.webp" alt="Logo Tuinen Bram VdP – tuinaanleg en onderhoud" width="640" height="640" loading="lazy">
+      </div>
+      <address class="footer__nap">
+        <b>Tuinen Bram VdP</b>
+        Bram Van der Perre<br>
+        Kleemstraat 107<br>
+        1760 Roosdaal<br>
+        <a href="tel:+32496860810">0496 86 08 10</a><br>
+        <a href="mailto:tuinenbramvdp@gmail.com">tuinenbramvdp@gmail.com</a>
+      </address>
+      <nav class="footer__nav" aria-label="Diensten">
+        <b>Diensten</b>
+        <a href="#stap-terras">Terrassen &amp; opritten</a>
+        <a href="#stap-afsluiting">Afsluitingen</a>
+        <a href="#stap-gazon">Gazons</a>
+        <a href="#stap-aanplanting">Aanplantingen</a>
+        <a href="#stap-grondwerk">Keerwanden &amp; betonwerken</a>
+        <a href="#stap-tuinhuis">Tuinhuizen</a>
+        <a href="#stap-onderhoud">Onderhoud &amp; snoeiwerken</a>
+      </nav>
+      <div class="footer__social">
+        <b>Volg ons</b>
+        <a href="https://www.instagram.com/tuinen.bramvdp/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg> Instagram</a>
+        <a href="https://www.facebook.com/tuinenbram" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg> Facebook</a>
+      </div>
+    </div>
+    <div class="wrap footer__legal">
+      <span>&copy; <span id="year">2026</span> Tuinen Bram VdP</span>
+      <a href="/tuinen-bram-preview/privacy.html">Privacyverklaring</a>
+    </div>
+  </footer>
+
+  <div class="dock" aria-label="Snel contact">
+    <a href="tel:+32496860810" class="dock__call"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Bel</a>
+    <a href="#contact" class="dock__quote" data-scroll>Offerte aanvragen</a>
+  </div>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__inner">
+      <button class="viewer__close" type="button" aria-label="Sluiten"><svg class="ico"><use href="#i-close"/></svg></button>
+      <div class="viewer__stage">
+        <figure class="viewer__fig"></figure>
+        <button class="viewer__nav viewer__prev" type="button" aria-label="Vorige foto"><svg class="ico"><use href="#i-left"/></svg></button>
+        <button class="viewer__nav viewer__next" type="button" aria-label="Volgende foto"><svg class="ico"><use href="#i-right"/></svg></button>
+        <span class="viewer__count"></span>
+      </div>
+      <div class="viewer__text">
+        <h3 id="viewer-title"></h3>
+        <p class="viewer__place"></p>
+        <p class="viewer__desc"></p>
+        <div class="viewer__thumbs"></div>
+        <a class="btn btn--primary" href="#contact" data-close-viewer>Zoiets voor jouw tuin?</a>
+      </div>
+    </div>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6C10.4 20.1 3.9 13.6 3.4 5.2A1.6 1.6 0 0 1 5 3.5Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-5.5-6L19 12l-5.5 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15m-6-5.5 6 5.5 6-5.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a20 20 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <script src="/tuinen-bram-preview/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/tuinen-bram-preview/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="/tuinen-bram-preview/vendor/gsap/Flip.min.js" defer></script>
+  <script src="/tuinen-bram-preview/vendor/lenis/lenis.min.js" defer></script>
+  <script src="/tuinen-bram-preview/js/main.js" defer></script>
+</body>
+</html>

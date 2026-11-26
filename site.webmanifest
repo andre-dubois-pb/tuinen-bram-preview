@@ -1,0 +1,14 @@
+{
+  "name": "Tuinen Bram VdP",
+  "short_name": "Tuinen Bram",
+  "description": "Tuinaanleg en onderhoud in Roosdaal",
+  "lang": "nl-BE",
+  "start_url": "/tuinen-bram-preview/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f6b3a",
+  "icons": [
+    { "src": "/tuinen-bram-preview/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/tuinen-bram-preview/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
